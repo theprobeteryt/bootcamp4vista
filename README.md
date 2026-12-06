@@ -1,10 +1,10 @@
  <div align="center">
   <img src="Bootcamp4vistalogo.webp" alt="BootCamp4Vista Logo" width="500">
 
-  <h3>Windows Vista support for Mid-2012 MacBook Pros</h3>
+  <h3>BootCamp4Vista</h3>
 
   <p>
-    Bringing Windows Vista back to Apple's 2012 MacBook Pro.
+    Windows Vista support for Mid-2012 MacBook Pros.
   </p>
 </div>
 
