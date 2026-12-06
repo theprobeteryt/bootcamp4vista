@@ -4,7 +4,7 @@
   <h3>BootCamp4Vista</h3>
 
   <p>
-    Windows Vista support for Mid-2012 MacBook Pros.
+    Windows Vista driver support for Mid-2012 MacBook Pros.
   </p>
 </div>
 
