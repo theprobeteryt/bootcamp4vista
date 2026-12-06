@@ -1,172 +1,340 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BootCamp4Vista</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BootCamp4Vista is a community project bringing Windows Vista SP2 x64 driver support to the Mid-2012 13-inch MacBook Pro.">
+  <meta name="theme-color" content="#0759a6">
+  <title>BootCamp4Vista</title>
+  <style>
+    * { box-sizing: border-box; }
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    :root {
+      color-scheme: dark;
+      --glass: rgba(255, 255, 255, .15);
+      --glass-border: rgba(225, 245, 255, .34);
+      --blue-dark: #063b83;
+      --blue-mid: #087acb;
+      --blue-light: #18b9ee;
+    }
 
-body {
-    margin: 0;
-    font-family: "Segoe UI", Arial, sans-serif;
-    color: white;
-    background:
-        radial-gradient(ellipse at top right, #16a8ff, transparent 55%),
-        linear-gradient(135deg, #003a9c, #007bdc, #00b9ed);
-    min-height: 100vh;
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #fff;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 82% 4%, rgba(91, 218, 255, .55), transparent 38%),
+        radial-gradient(ellipse at 10% 38%, rgba(1, 105, 211, .5), transparent 48%),
+        linear-gradient(135deg, #032e78 0%, #0759ad 48%, #08a8d9 100%);
+      background-attachment: fixed;
+    }
 
-header {
-    text-align: center;
-    padding: 65px 20px 45px;
-}
+    a { color: inherit; }
 
-.logo {
-    width: min(85%, 850px);
-    max-height: 300px;
-    object-fit: contain;
-    margin-bottom: 20px;
-}
+    .page-shell {
+      width: min(100% - 32px, 980px);
+      margin: 0 auto;
+    }
 
-h1 {
-    font-size: 48px;
-    margin: 10px 0;
-    font-weight: 300;
-    text-shadow: 0 2px 8px #003366;
-}
+    header {
+      padding: 54px 12px 24px;
+      text-align: center;
+    }
 
-.subtitle {
-    font-size: 19px;
-    color: #d9efff;
-}
+    .logo {
+      display: block;
+      width: min(500px, 90%);
+      max-height: 230px;
+      object-fit: contain;
+      margin: 0 auto 20px;
+      filter: drop-shadow(0 8px 16px rgba(0, 24, 75, .28));
+    }
 
-main {
-    max-width: 900px;
-    margin: auto;
-    padding: 20px;
-}
+    h1 {
+      margin: 8px 0;
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 300;
+      letter-spacing: .02em;
+      text-shadow: 0 2px 10px rgba(0, 30, 80, .55);
+    }
 
-.panel {
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 12px;
-    padding: 30px;
-    margin: 25px 0;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 8px 30px rgba(0,30,90,0.2);
-}
+    .subtitle {
+      margin: 0 auto;
+      max-width: 680px;
+      color: #e2f5ff;
+      font-size: clamp(16px, 2.5vw, 19px);
+      line-height: 1.55;
+    }
 
-h2 {
-    font-weight: 400;
-}
+    .release-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      background: rgba(0, 35, 95, .25);
+      color: #effaff;
+      font-size: 13px;
+    }
 
-.button {
-    display: inline-block;
-    padding: 14px 30px;
-    background: linear-gradient(#ffffff, #cceaff);
-    color: #07539b;
-    border-radius: 7px;
-    text-decoration: none;
-    font-weight: bold;
-    margin: 10px 8px;
-    box-shadow: 0 3px 8px #003c77;
-}
+    .release-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #80e7ff;
+      box-shadow: 0 0 9px #80e7ff;
+    }
 
-.button:hover {
-    background: white;
-    transform: translateY(-2px);
-}
+    main { padding: 8px 0 28px; }
 
-.features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 15px;
-}
+    .panel {
+      margin: 20px 0;
+      padding: clamp(20px, 4vw, 30px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      background: var(--glass);
+      box-shadow: 0 12px 34px rgba(0, 24, 78, .2), inset 0 1px 0 rgba(255,255,255,.12);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
 
-.feature {
-    padding: 18px;
-    background: rgba(0,50,120,0.25);
-    border-radius: 8px;
-}
+    h2 {
+      margin: 0 0 13px;
+      font-size: 25px;
+      font-weight: 400;
+      text-shadow: 0 1px 5px rgba(0, 30, 80, .25);
+    }
 
-footer {
-    text-align: center;
-    padding: 35px;
-    color: #c9eaff;
-}
-</style>
+    h3 { margin: 0 0 7px; font-size: 18px; font-weight: 600; }
+    p { line-height: 1.65; }
+    .muted { color: #d7efff; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .feature {
+      min-height: 112px;
+      padding: 17px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 11px;
+      background: rgba(0, 43, 111, .28);
+    }
+
+    .feature p { margin: 0; color: #d9f0ff; font-size: 14px; line-height: 1.5; }
+
+    .notice {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 4px solid #9deaff;
+      border-radius: 7px;
+      background: rgba(0, 38, 100, .28);
+      line-height: 1.6;
+    }
+
+    .notice strong { color: #fff; }
+
+    .compatibility {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px 20px;
+      margin: 14px 0 0;
+    }
+
+    .compatibility div {
+      padding: 11px 13px;
+      border-radius: 8px;
+      background: rgba(0, 42, 105, .23);
+    }
+
+    .compatibility dt { color: #c6eaff; font-size: 12px; }
+    .compatibility dd { margin: 4px 0 0; font-weight: 600; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 45px;
+      padding: 12px 22px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 8px;
+      background: linear-gradient(#fff, #cceaff);
+      color: #07539b;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 31, 85, .25);
+      transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+
+    .button:hover, .button:focus-visible {
+      transform: translateY(-2px);
+      background: #fff;
+      box-shadow: 0 7px 17px rgba(0, 31, 85, .32);
+      outline: none;
+    }
+
+    .button.secondary {
+      border-color: rgba(220,245,255,.55);
+      background: rgba(0, 45, 113, .24);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .button.secondary:hover, .button.secondary:focus-visible { background: rgba(0, 45, 113, .42); }
+
+    .small-note { margin: 12px 0 0; color: #d5eeff; font-size: 13px; }
+
+    footer {
+      padding: 26px 12px 36px;
+      color: #d2edff;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer p { margin: 8px 0; }
+    .footer-actions { margin: 18px 0 12px; }
+    .footer-actions .button { min-width: 210px; }
+
+    @media (max-width: 520px) {
+      header { padding-top: 36px; }
+      .panel { border-radius: 12px; }
+      .actions { flex-direction: column; }
+      .actions .button { width: 100%; }
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-    <img src="Bootcamp4vistalogo.webp" class="logo" alt="BootCamp4Vista Logo">
+  <header class="page-shell">
+    <img src="Bootcamp4vistalogo.webp" class="logo" alt="BootCamp4Vista logo">
     <h1>BootCamp4Vista</h1>
-    <div class="subtitle">
-        Windows Vista drivers and support for Mid-2012 MacBook Pros
+    <p class="subtitle">Windows Vista SP2 x64 driver support for the Mid-2012 13-inch MacBook Pro.</p>
+    <div class="release-line">
+      <span class="release-dot" aria-hidden="true"></span>
+      <span>Alpha 1.0.0</span>
     </div>
-</header>
+  </header>
 
-<main>
+  <main class="page-shell">
+    <section class="panel">
+      <h2>About the Project</h2>
+      <p>
+        BootCamp4Vista is a community-made compatibility project designed to bring
+        Windows Vista SP2 x64 support to the Mid-2012 MacBook Pro. It adapts and
+        combines compatible Apple Boot Camp drivers with additional hardware drivers
+        to restore functionality on this older Apple hardware.
+      </p>
+      <div class="notice">
+        <strong>Alpha release:</strong> This is an early, manually installed release.
+        It does not include an automatic installer yet. Automatic hardware detection
+        and driver installation are planned for a future version.
+      </div>
+    </section>
 
-<section class="panel">
-    <h2>About the Project</h2>
-    <p>
-        BootCamp4Vista is a community project focused on bringing
-        Windows Vista compatibility to Mid-2012 MacBook Pro computers.
-        It aims to provide working drivers and a convenient installation
-        experience.
-    </p>
-</section>
+    <section class="panel">
+      <h2>Supported and Tested Features</h2>
+      <div class="features">
+        <article class="feature">
+          <h3>Cirrus Audio</h3>
+          <p>Built-in speakers and headphone jack support.</p>
+        </article>
+        <article class="feature">
+          <h3>Intel Graphics</h3>
+          <p>Intel HD Graphics 4000 support.</p>
+        </article>
+        <article class="feature">
+          <h3>Internet</h3>
+          <p>Working network and internet connectivity.</p>
+        </article>
+        <article class="feature">
+          <h3>Apple Trackpad</h3>
+          <p>Multitouch trackpad support, including right-click.</p>
+        </article>
+        <article class="feature">
+          <h3>USB 3.0</h3>
+          <p>Post-install USB 3.0 support using the separate compatible driver package.</p>
+        </article>
+        <article class="feature">
+          <h3>Vista Extended Kernel</h3>
+          <p>Included as a separate component; follow the package instructions for installation.</p>
+        </article>
+      </div>
+      <div class="notice">
+        <strong>USB Setup note:</strong> The USB 3.0 drivers in the linked installation
+        environment work during Windows Setup only. They do not carry over to the
+        installed Vista system. Install the separate post-install USB 3.0 drivers
+        after Vista is running.
+      </div>
+    </section>
 
-<section class="panel">
-    <h2>Features</h2>
-    <div class="features">
-        <div class="feature">
-            <h3>Audio</h3>
-            <p>Working Cirrus audio support.</p>
-        </div>
+    <section class="panel">
+      <h2>Compatibility</h2>
+      <dl class="compatibility">
+        <div><dt>Computer</dt><dd>Mid-2012 13-inch MacBook Pro</dd></div>
+        <div><dt>Operating system</dt><dd>Windows Vista Service Pack 2</dd></div>
+        <div><dt>Architecture</dt><dd>64-bit (x64)</dd></div>
+        <div><dt>Driver signing</dt><dd>Test Mode required for applicable test-signed drivers</dd></div>
+      </dl>
+      <p class="small-note">Compatibility with other Mac models has not yet been verified.</p>
+    </section>
 
-        <div class="feature">
-            <h3>Graphics</h3>
-            <p>Working graphics support.</p>
-        </div>
+    <section class="panel" style="text-align:center">
+      <h2>Get BootCamp4Vista</h2>
+      <p class="muted">Download the BootCamp4Vista Alpha 1.0.0 driver package or visit the project repository.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/theprobeteryt/bootcamp4vista/releases/download/alpha/BootCamp4VistaAlpha1.0.0.zip">Download BootCamp4Vista</a>
+        <a class="button secondary" href="https://github.com/theprobeteryt/bootcamp4vista" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </div>
+      <p class="small-note">This is a direct download of the Alpha 1.0.0 ZIP package. No live GitHub lookup is used.</p>
+    </section>
 
-        <div class="feature">
-            <h3>Trackpad</h3>
-            <p>Apple multitouch trackpad support.</p>
-        </div>
+    <section class="panel">
+      <h2>Installation Notes</h2>
+      <p>
+        Installation is currently manual. Read the release notes before installing.
+        The USB 3.0 drivers used by Windows Setup are temporary Setup-environment
+        drivers; separate drivers are required for USB 3.0 support after Vista is installed.
+      </p>
+      <p>
+        Some modified or test-signed kernel drivers require Windows Vista x64 Test Mode.
+        Test Mode does not make every unsigned driver compatible or safe to install.
+        Only use driver files from sources you trust.
+      </p>
+    </section>
 
-        <div class="feature">
-            <h3>Internet</h3>
-            <p>Working network connectivity.</p>
-        </div>
-    </div>
-</section>
+    <section class="panel" style="text-align:center">
+      <h2>Windows Vista Installation ISO</h2>
+      <p class="muted">Get the Windows Vista installation image from the Internet Archive.</p>
+      <div class="actions">
+        <a class="button" href="https://archive.org/details/vistasp2_ldr_escrow.251211-1611" target="_blank" rel="noopener noreferrer">Get Windows Vista ISO</a>
+      </div>
+      <div class="notice" style="text-align:left">
+        <strong>USB 3.0 note:</strong> The USB 3.0 drivers included in this ISO work in Windows Setup only.
+        They do not carry over to the installed Vista system. You must install the separate
+        post-install USB 3.0 drivers after Windows Vista has been installed.
+      </div>
+      <p class="small-note">The Windows ISO is separate from the BootCamp4Vista driver package.</p>
+    </section>
+  </main>
 
-<section class="panel" style="text-align:center">
-    <h2>Get BootCamp4Vista</h2>
-    <p>Downloads and project updates will be available here.</p>
-
-    <a class="button" href="https://github.com/theprobeteryt/bootcamp4vista/releases/download/alpha/BootCamp4VistaAlpha1.0.0.zip" id="download">
-        Download
-    </a>
-
-    <a class="button" href="https://github.com/theprobeteryt/bootcamp4vista">
-        GitHub Repository
-    </a>
-</section>
-
-</main>
-
-<footer>
-    BootCamp4Vista · Made by The_ProBeter
-</footer>
+  <footer class="page-shell">
+    <p>BootCamp4Vista · Made by The_ProBeter</p>
+    <p>Independent community project. Not affiliated with or endorsed by Apple Inc. or Microsoft Corporation.</p>
+  </footer>
 
 </body>
 </html>
