@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BootCamp4Vista</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(ellipse at top right, #16a8ff, transparent 55%),
+        linear-gradient(135deg, #003a9c, #007bdc, #00b9ed);
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 65px 20px 45px;
+}
+
+.logo {
+    width: min(85%, 850px);
+    max-height: 300px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 48px;
+    margin: 10px 0;
+    font-weight: 300;
+    text-shadow: 0 2px 8px #003366;
+}
+
+.subtitle {
+    font-size: 19px;
+    color: #d9efff;
+}
+
+main {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.panel {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 12px;
+    padding: 30px;
+    margin: 25px 0;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 30px rgba(0,30,90,0.2);
+}
+
+h2 {
+    font-weight: 400;
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 30px;
+    background: linear-gradient(#ffffff, #cceaff);
+    color: #07539b;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 10px 8px;
+    box-shadow: 0 3px 8px #003c77;
+}
+
+.button:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.feature {
+    padding: 18px;
+    background: rgba(0,50,120,0.25);
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #c9eaff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="Bootcamp4vistalogo.webp" class="logo" alt="BootCamp4Vista Logo">
+    <h1>BootCamp4Vista</h1>
+    <div class="subtitle">
+        Windows Vista drivers and support for Mid-2012 MacBook Pros
+    </div>
+</header>
+
+<main>
+
+<section class="panel">
+    <h2>About the Project</h2>
+    <p>
+        BootCamp4Vista is a community project focused on bringing
+        Windows Vista compatibility to Mid-2012 MacBook Pro computers.
+        It aims to provide working drivers and a convenient installation
+        experience.
+    </p>
+</section>
+
+<section class="panel">
+    <h2>Features</h2>
+    <div class="features">
+        <div class="feature">
+            <h3>Audio</h3>
+            <p>Working Cirrus audio support.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Graphics</h3>
+            <p>Working graphics support.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Trackpad</h3>
+            <p>Apple multitouch trackpad support.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Internet</h3>
+            <p>Working network connectivity.</p>
+        </div>
+    </div>
+</section>
+
+<section class="panel" style="text-align:center">
+    <h2>Get BootCamp4Vista</h2>
+    <p>Downloads and project updates will be available here.</p>
+
+    <a class="button" href="#" id="download">
+        Download
+    </a>
+
+    <a class="button" href="https://github.com/">
+        GitHub Repository
+    </a>
+</section>
+
+</main>
+
+<footer>
+    BootCamp4Vista · Community Project
+</footer>
+
+</body>
+</html>
